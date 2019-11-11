@@ -1,6 +1,6 @@
 # PVcollib is an open and free library to develop programs for your  Coleco (Connecticut Leather Company) Colecovision
 
-![PVcollib](http://portabledev.com/wp-content/uploads/2018/02/pvcollib_logo.jpg)
+![PVcollib](https://www.portabledev.com/wp-content/uploads/2019/11/pvcollib_logo.png)
 
 PVcollib is split in 3 parts
 * The library itself provided with full code sources, obj files of each function and a Doxygen documentation (in the docs folder).
