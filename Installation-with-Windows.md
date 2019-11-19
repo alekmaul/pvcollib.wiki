@@ -25,6 +25,7 @@ Put it wherever you like – it doesn’t affect the compilation (you will only 
 Download emulators to test your homebrews and put them in the emulators directory (see unzipped devkitcol, you will have the directory **C:/colecodev/emulators**).  
 
 [bluemsx](http://www.bluemsx.com/)
+
 [bluemsx fullpack from Emu-France] (http://www.emu-france.com/?wpfb_dl=2557)
 
 [EmulTwo](https://github.com/alekmaul/pvcollib/tree/master/emulators/emultwo)
