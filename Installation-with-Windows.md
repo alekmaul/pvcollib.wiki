@@ -26,7 +26,7 @@ Download emulators to test your homebrews and put them in the emulators director
 
 [bluemsx](http://www.bluemsx.com/)
 
-[bluemsxFP] (http://www.emu-france.com/?wpfb_dl=2557)  Fullpack from Emu-France
+[bluemsx Fullpack from Emu-France](http://www.emu-france.com/?wpfb_dl=2557)
 
 [EmulTwo](https://github.com/alekmaul/pvcollib/tree/master/emulators/emultwo)
 
