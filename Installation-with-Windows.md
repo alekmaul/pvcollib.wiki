@@ -26,7 +26,7 @@ Download emulators to test your homebrews and put them in the emulators director
 
 [bluemsx](http://www.bluemsx.com/)
 
-[bluemsx fullpack from Emu-France] (http://www.emu-france.com/?wpfb_dl=2557)
+[bluemsxFP] (http://www.emu-france.com/?wpfb_dl=2557)  Fullpack from Emu-France
 
 [EmulTwo](https://github.com/alekmaul/pvcollib/tree/master/emulators/emultwo)
 
@@ -51,7 +51,7 @@ At the end, you must have something like that :
   .................\include
   .................\lib
   .................\tools
-  .................\col_rules
+  .................col_rules
   .........\emulators
   .........\include
   .........\lib
