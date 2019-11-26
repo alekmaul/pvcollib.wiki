@@ -20,6 +20,23 @@ You can find the latest release here: [devkitcol' latest release](https://github
 
 Put it wherever you like – it doesn’t affect the compilation (you will only need to define it in your PATH), as long as you don’t extract it in a directory that contains spaces (eg, ‘**C:/colecodev/devkitcol**’ would be fine).  
 
+#### Msys
+
+Download **msys** to use Unix like environment and extract it in your SNES directory. (eg, **C:\snesdev\** would be fine). You will have a subdirectory name **msys** with all msys distribution in it.  
+
+[msys 1.0.17](http://www.portabledev.com/download/11/)
+
+Msys needs to be added to Windows Path because lots of msys binary files are needed when we are going to compile.  
+
+To add the **msys\bin** directory to your PATH environment variable (eg,  you will add  **c:\snesdev\msys\bin** in our example).  
+I'm French with a Windows 7 computer, so the name will not reflect your exact configuration. The goal is to have the Windows Path text box to add the msys/bin directory. Do a Right Click on "Ordinateur" icon, choose "Paramètres système avancés" and then, click on "Variables d'environnement" button.  
+
+![Path](http://www.portabledev.com/wp-content/uploads/2018/02/pn_tools_04.jpg)
+
+Choose the Path entry to add **c:\snesdev\msys\bin** at the end of the line.  
+
+![Path2](http://www.portabledev.com/wp-content/uploads/2018/02/pn_tools_05.jpg)
+
 #### Emulators  
 
 Download emulators to test your homebrews and put them in the emulators directory (see unzipped devkitcol, you will have the directory **C:/colecodev/emulators**).  
