@@ -35,7 +35,7 @@ I'm French with a Windows 7 computer, so the name will not reflect your exact co
 
 Choose the Path entry to add **c:\colecodev\msys\bin** at the end of the line.  
 
-![Path2](http://www.portabledev.com/wp-content/uploads/2018/02/pn_tools_05.jpg)
+![Path2](https://www.portabledev.com/wp-content/uploads/2019/11/pn_tools06.png)
 
 #### Emulators  
 
