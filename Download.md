@@ -1,5 +1,5 @@
 Get the last version V1.2.0 (01, November, 2019) :  
-[PVcollib 1.1.0](https://github.com/alekmaul/pvcollib/releases/download/1.2.0/pvcollib-1.2.0.tar.bz2)  
+[PVcollib 1.2.0](https://github.com/alekmaul/pvcollib/releases/download/1.2.0/pvcollib-1.2.0.tar.bz2)  
 [DevKitCol 1.2.0](https://github.com/alekmaul/pvcollib/releases/download/1.2.0/devkitcol-1.2.0.tar.bz2)  
 [Examples 1.2.0](https://github.com/alekmaul/pvcollib/releases/download/1.2.0/colexamples-1.2.0.tar.bz2)
 
