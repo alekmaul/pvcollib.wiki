@@ -6,3 +6,4 @@
 # Programming #
 
 # Tips #
+  1. **[Colecovision Specs](https://github.com/alekmaul/pvcollib/wiki/Complete-Colecovision-Specs)**
