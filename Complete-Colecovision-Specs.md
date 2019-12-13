@@ -1,4 +1,5 @@
 # ColecoVision Specifications  
+This is a **WIP**, I will completed it as long I'm working on the lib and EmulTwo emulator :)
 
 About this Document  
 ====
