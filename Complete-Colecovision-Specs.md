@@ -11,6 +11,7 @@ This document describes the I/O Map of Colecovision console, attempting to suppl
 **TMS9918 Programmer's Guide** http://www.madrigaldesign.it/creativemu/files/tms9918_guide.pdf  
 **F18 support thread** https://atariage.com/forums/topic/207586-f18a-programming-info-and-resources/  
 **"The new COLECOVISION FAQ" - Version 3.6** Copyright (c) 1994, 1995, 1996   Joseph M. Huber and James Carter.  
+**"CV programming guide" - Version 1-k** Last update: October 26, 2005 Amy Purple.
 
 **Copyright**  
 This text may not be sold, or included in commercial software/hardware or firmware packages, or used or duplicated for other commercial purposes without the authors permission.  
@@ -358,12 +359,11 @@ All carts start at 8000h with a header that tells the BIOS what to do.
                If bytes are 55h and AAh, the CV will jump directly to the
                start of code vector.
 
-8002 - 8003:   Vector; ???  --\
-8004 - 8005:   Vector; ???     \
-                                >--- These always point to 0000 or RAM (7xxx)
-8006 - 8007:   Vector; ???     /
-8008 - 8009:   Vector; ???  --/
-800A - 800B:   Vector; Start of code
+8002 - 8003:   Pointer to RAM copy of the sprite name table 
+8004 - 8005:   Pointer to RAM sprite table
+8006 - 8007:   Pointer to free buffer space in RAM
+8008 - 8009:   Pointer to controller memory map
+800A - 800B:   Pointer to start of code
 800C - 800E:   Jmp to: RST 08h
 800F - 8011:   Jmp to: RST 10h
 8012 - 8014:   Jmp to: RST 18h
@@ -372,7 +372,7 @@ All carts start at 8000h with a header that tells the BIOS what to do.
 801B - 801D:   Jmp to: RST 30h
 801E - 8020:   Jmp to: RST 38h
 8021 - 8023:   JMP to: NMI (Vertical Blanking Interrupt from video chip)
-8024 - nnnn:   Title screen data:
+8024 - nnnn:   String with two delemiters "/" as "LINE2/LINE1/YEAR"
 </pre>
 
 Data for the title screen is composed of 4 lines in the format:  
