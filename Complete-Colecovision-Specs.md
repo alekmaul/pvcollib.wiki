@@ -10,6 +10,7 @@ This document describes the I/O Map of Colecovision console, attempting to suppl
 **Datasheet for the TMS9918A and TMS9928A** http://www.cs.columbia.edu/~sedwards/papers/TMS9918.pdf  
 **TMS9918 Programmer's Guide** http://www.madrigaldesign.it/creativemu/files/tms9918_guide.pdf  
 **F18 support thread** https://atariage.com/forums/topic/207586-f18a-programming-info-and-resources/  
+**"The new COLECOVISION FAQ" - Version 3.6** Copyright (c) 1994, 1995, 1996   Joseph M. Huber and James Carter.  
 
 **Copyright**  
 This text may not be sold, or included in commercial software/hardware or firmware packages, or used or duplicated for other commercial purposes without the authors permission.  
@@ -307,6 +308,45 @@ ECM = enhanced color mode for (T)ile and (S)prite
 <pre>
   Bit  Name       Expl.
   0-7  VALUE      Unlock: Enable registers over 7, write 000111xx to VR57 twice
+</pre>
+
+Colecovision Modles  
+===
+**ColecoVision:**  
+<pre>
+             Resolution: 256 x 192
+                    CPU: Z-80A
+                   Bits: 8
+                  Speed: 3.58 MHz
+                    RAM: 8K
+	      Video RAM: 16K (8x4116)
+Video Display Processor: Texas Instruments TMS9928A
+                Sprites: 32
+                 Colors: 16
+                  Sound: Texas Instruments SN76489AN; 3 tone channels, 1 noise
+          Cartridge ROM: 8K/16K/24K/32K
+</pre>
+
+**ADAM:**  
+<pre>
+             Resolution: 256 x 192
+                    CPU: Z-80A
+                   Bits: 8
+                  Speed: 3.58 MHz
+	    Video Speed: 10.7 MHz
+                    RAM: 64K (128K optional)
+	      Video RAM: 16K (8x4116)
+                    ROM: 8K
+Video Display Processor: Texas Instruments TMS9928A
+                Sprites: 32
+                 Colors: 16
+                  Sound: Texas Instruments SN76489AN; 3 tone channels, 1 noise
+          Cartridge ROM: 8K/16K/24K/32K
+	    Disk Drives: 2 * 160K (opt)
+    Digital Data Drives: 2 * 256K
+		  Modem: 300 Baud (opt)
+	        Printer: 120 wpm Daisy Wheel, 16K buffer
+		  Other: Serial/Parallel Port (opt), Auto Dialer (opt)
 </pre>
 
 ROM Header  
