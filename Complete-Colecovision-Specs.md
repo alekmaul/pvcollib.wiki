@@ -93,7 +93,7 @@ If EC is set to 1, the X-pos is subtracted by 32 (can be used to place sprites p
 
 When using 16x16 pixel sprites the lower two bits of the sprite number are ignored (should be zero). A 16x16 sprite logically consists of four 8x8 sprites, whereas the first 8x8 sprite is displayed in upperleft, the second one in lower left, the third in upper right, and the fourth in lower right.
 
-If Y-pos is set to 208 (D0h), the sprite AND ALL FOLLOWING sprites are hidden! For MSX2 video modes (Screen 4-8), the same happens if Y-pos is set to 216 (D8h).
+If Y-pos is set to 208 (D0h), the sprite AND ALL FOLLOWING sprites are hidden! 
 
 VRAM Data Read/Write  
 ===
@@ -109,7 +109,7 @@ The VRAM read/write pointer is initalized by writing TWO BYTES to port 99h with 
   Byte 2/Bit 0-5  Upper bits of VRAM Pointer
   Byte 2/Bit 6    Desired VRAM Direction (0=Reading, 1=Writing)
   Byte 2/Bit 7    Must be "0" for VRAM Pointer setup
-This 14bit Pointer value allows to address 16Kbytes of VRAM (ie. the complete VRAM of MSX1 models). From what I understand, if the Direction is set up for Reading, VRAM data becomes latched immediately, and the pointer becomes incremented <before> data is actually read from Port 98h. If so, note that the latched byte might contain old data if the Pointer hasn't been set up previously.
+This 14bit Pointer value allows to address 16Kbytes of VRAM 
 
 VDP Status Registers
 ===
