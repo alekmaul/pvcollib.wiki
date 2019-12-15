@@ -1,7 +1,6 @@
-Here, You will find  detailed instruction for installing PVcollib on a Windows environment.  
+Here, You will find  detailed instruction for installing PVcollib  
 To use PVcollib, you will need:  
-  * Last version of DevKitcol
-  * Last version of PVcollib binaries  
+  * Last version from [Download section](https://github.com/alekmaul/pvcollib/wiki/Download)
   * An editor like Programmer's Notepad or Eclipse (if your PC is strong enough ;-))  
 
 Additional sections below will cover others OS installation like Linux and Mac OS X.  
