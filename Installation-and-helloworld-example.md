@@ -7,19 +7,17 @@ Additional sections below will cover others OS installation like Linux and Mac O
 
 Good luck!  
 
-## Installing PVcollib on Windows
+## Installing PVcollib
 
 ### Step 1: Installing the toolchain
 
-#### Devkitcol
+The first thing you need to do to get you started is downloading the latest versions of PVcollib and the tools that come with it. This is the core to all/most homebrew programs on the Colecovision, as it provides the C compiler and linker and various tools.  
 
-The first thing you need to do to get you started is downloading the latest versions of Devkitcol and the tools that come with it. This is the core to all/most homebrew programs on the Colecovision, as it provides the C compiler and linker and various tools.  
-
-You can find the latest release here: [devkitcol' latest release](https://github.com/alekmaul/pvcollib/releases/latest)  
-
-Put it wherever you like – it doesn’t affect the compilation (you will only need to define it in your PATH), as long as you don’t extract it in a directory that contains spaces (eg, ‘**C:/colecodev/devkitcol**’ would be fine).  
+Put it wherever you like – it doesn’t affect the compilation (you will only need to define it in your PATH), as long as you don’t extract it in a directory that contains spaces (eg, ‘**C:/colecodev/**’ would be fine).  
 
 #### Msys
+
+You can use msys to have a Unix like environment, but it is not mandatory.  
 
 Download **msys** to use Unix like environment and extract it in your coleco directory. (eg, **C:\colecodev\** would be fine). You will have a subdirectory name **msys** with all msys distribution in it.  
 
@@ -48,16 +46,6 @@ Download emulators to test your homebrews and put them in the emulators director
 
 [ColEM](http://fms.komkon.org/ColEm/)
 
-### Step 2: Installing the library PVcollib
-
-Now download PVcollib library and unzip it in the same directory than your devkitcol (eg, **C:/colecodev/pvcollib** would be fine). You don't need to have PVcollib source code to use it, only lib and rel files are needed in **lib** directory.  
-
-You can find the lastest release here: [pvcollib latest release](https://github.com/alekmaul/pvcollib/releases/latest)  
-
-It is also recommended that you install **‘coleco examples’** (examples for PVCollib) and [Programmer's Notepad](http://www.pnotepad.org/download/) (an IDE), thought they don’t necessarily affect the functionality of PVcollib.
-
-You can find the latest release here: [Coleco examples latest release](https://github.com/alekmaul/pvcollib/releases/latest)  
-
 At the end, you must have something like that :  
 ```
   c:\colecodev
@@ -71,7 +59,23 @@ At the end, you must have something like that :
   .........\emulators
   .........\include
   .........\lib
+  .........\bin
 ```
+
+### Step 2: Installing for windows
+
+If you're using a Windows environment, you will need to compile again the library.  
+Go to your SDK folder and type   
+<pre>
+C:\colecodev>build_pvcollib.bat
+</pre>
+When the library is compiled you should obtain the following files
+<pre>
+C:\colecodev>dir lib
+Répertoire de C:\colecodev\lib
+collib.lib
+crtcol.rel
+</pre>
 
 ##### Let's start compiling with Programmer's Notepad
 
