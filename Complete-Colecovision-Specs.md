@@ -100,15 +100,17 @@ VRAM Data Read/Write
 Port BE VRAM Data (Read/Write)  
 Port BF VRAM Address setup (2nd Byte b7=0) (Write Only)  
 
-Port BEh, Accessing VRAM Data  
-Read data from VRAM, or write data to VRAM. In either case the VRAM read/write pointer is automatically incremented, allowing to read/write a stream of bytes without having to setup the pointer each time.
-
-Port BFh, VRAM Address Pointer Setup
-The VRAM read/write pointer is initalized by writing TWO BYTES to port BEh with BIT 7 CLEARED in the second byte.
+**Port BEh, Accessing VRAM Data**  
+Read data from VRAM, or write data to VRAM. In either case the VRAM read/write pointer is automatically incremented, allowing to read/write a stream of bytes without having to setup the pointer each time.  
+  
+**Port BFh, VRAM Address Pointer Setup**  
+The VRAM read/write pointer is initalized by writing TWO BYTES to port BEh with BIT 7 CLEARED in the second byte.  
+<pre>
   Byte 1/Bit 0-7  Lower bits of VRAM Pointer
   Byte 2/Bit 0-5  Upper bits of VRAM Pointer
   Byte 2/Bit 6    Desired VRAM Direction (0=Reading, 1=Writing)
   Byte 2/Bit 7    Must be "0" for VRAM Pointer setup
+</pre>
 This 14bit Pointer value allows to address 16Kbytes of VRAM 
 
 VDP Status Registers
