@@ -68,13 +68,13 @@ Video Modes
 ===
 This chapter describes the standard VRAM map for the different Colecovision video modes. Note that these default addresses can be changed by modifying VDP registers 2-6.
 
-The VDP Video Modes is selected by the Bits M1-M4 of VDP Register 0 and 1. The relationship between the bits and the screen is:
+The VDP Video Modes is selected by the Bits M1-M3 of VDP Register 0 and 1. The relationship between the bits and the screen is:
 <pre>
-  M1 M2 M3 M4 Screen format
-  0  0  0  0  Half text  32x24             (Mode 0 - Graphic 1)
-  1  0  0  0  Text       40x24             (Mode 1 - Text)
-  0  0  1  0  Hi resolution 256x192        (Mode 2 - Graphic 2)
-  0  1  0  0  Multicolour  4x4pix blocks   (Mode 3 - Multicolor)
+  M1 M2 M3 Screen format
+  0  0  0  Half text  32x24             (Mode 0 - Graphic 1)
+  1  0  0  Text       40x24             (Mode 1 - Text)
+  0  0  1  Hi resolution 256x192        (Mode 2 - Graphic 2)
+  0  1  0  Multicolour  4x4pix blocks   (Mode 3 - Multicolor)
 </pre>
 **Mode 0**: 256x192 pixels total, as 32x24 characters, pulled from 1 character set of 256 8x8 pixel characters. Each group of 8 characters in the character set has a 2-color limitation. For example, the characters "0" through "7" will all have the same color attributes.  
 **Mode 1**: 240x192 pixels total, as 40x24 characters, pulled from 1 character set of 256 6x8 pixel characters. The entire character set has a 2-color limitation. This mode doesn't support sprites.  
@@ -104,7 +104,7 @@ Port BEh, Accessing VRAM Data
 Read data from VRAM, or write data to VRAM. In either case the VRAM read/write pointer is automatically incremented, allowing to read/write a stream of bytes without having to setup the pointer each time.
 
 Port BFh, VRAM Address Pointer Setup
-The VRAM read/write pointer is initalized by writing TWO BYTES to port 99h with BIT 7 CLEARED in the second byte.
+The VRAM read/write pointer is initalized by writing TWO BYTES to port BEh with BIT 7 CLEARED in the second byte.
   Byte 1/Bit 0-7  Lower bits of VRAM Pointer
   Byte 2/Bit 0-5  Upper bits of VRAM Pointer
   Byte 2/Bit 6    Desired VRAM Direction (0=Reading, 1=Writing)
