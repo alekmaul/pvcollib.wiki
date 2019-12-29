@@ -83,17 +83,32 @@ The VDP Video Modes is selected by the Bits M1-M3 of VDP Register 0 and 1. The r
 
 Foreground Sprites
 ===
-OBJ Attributes (Sprite attribute):
-Defines 'OAM' data for up to 32 foreground sprites. Each entry consists of four bytes:
+OBJ Attributes (Sprite attribute) define 'OAM' data for up to 32 foreground sprites.  
+
+Each entry consists of four bytes:
+<pre>
   0: Y-pos, Vertical position (FFh is topmost, 00h is second line, etc.)
   1: X-pos, Horizontal position (00h is leftmost)
   2: Pattern number
   3: Attributes. b0-3:Color, b4-6:unused, b7:EC (Early Clock)
+</pre>
 If EC is set to 1, the X-pos is subtracted by 32 (can be used to place sprites particulary offscreen to the left.
 
-When using 16x16 pixel sprites the lower two bits of the sprite number are ignored (should be zero). A 16x16 sprite logically consists of four 8x8 sprites, whereas the first 8x8 sprite is displayed in upperleft, the second one in lower left, the third in upper right, and the fourth in lower right.
+When using 16x16 pixel sprites the lower two bits of the sprite number are ignored (should be zero).  
+A 16x16 sprite logically consists of four 8x8 sprites, whereas the first 8x8 sprite is displayed in upperleft, the second one in lower left, the third in upper right, and the fourth in lower right.
 
 If Y-pos is set to 208 (D0h), the sprite AND ALL FOLLOWING sprites are hidden! 
+
+This behavior is the same with F18A device, in locked mode (compatible with original VDP).  
+In F18A unlocked mode, for all modes and ECM modes settings:
+<pre>
+  Bit  Name       Expl.
+  0-3  PS3-0      Palette select per sprite (b0=PS3, b3=PS0)
+  4    SIZE       Size: 0 = global VR1 setting, 1 = 16x16
+  5    FLIPY      Sprite flip Y axis 
+  6    FLIPX      Sprite flip X axis
+  7    F          V-Blank IRQ Flag (1=interrupt) (See also IE0 flag)
+</pre>
 
 VRAM Data Read/Write  
 ===
@@ -122,7 +137,7 @@ The Colecovision includes only one VDP Status Register (Register 0), for F18A de
 Status register 0 (default):  
 <pre>
   Bit  Name       Expl.
-  0-4  SP0-4      Number for the 5th sprite (9th in screen 4-8) on a line
+  0-4  SP4-0      Number for the 5th sprite (9th in screen 4-8) on a line (b0=SP4, b4=SP0)
   5    C          1 if overlapping sprites
   6    5S         1 if more than 4 sprites on a horizontal line (8 in screen 4-8)
   7    F          V-Blank IRQ Flag (1=interrupt) (See also IE0 flag)
@@ -136,17 +151,17 @@ VDP Register Write
 ===
 ### VDP Registers 00h-07h: Basic Colecovision Video Registers
 
-**Register 00**  
+**Register 00: VR0**  
 <pre>
   Bit  Name       Expl.
   0    EXTVID     External video input       (0=input disable, 1=enable)
-  1-2  M3-4       Mode M4 M3 
+  1-2  M3-4       Mode M4 M3 (M4 only for F18A)
   3    0          Not Used
-  4    IE1        H-Blank Interrupt Enable   (see also VDP Reg 13h)
+  4    IE1        H-Blank Interrupt Enable   (F18A, see also VDP Reg 13h)
   5-7  0          Not Used
 </pre>
 
-**Register 01**  
+**Register 01: VR1**  
 <pre>
   Bit  Name       Expl.
   0    MAG        Sprite zoom                (0=x1, 1=x2)
@@ -155,7 +170,7 @@ VDP Register Write
   3-4  M1-2       Mode M2 M1
   5    IE0        V-Blank Interrupt Enable   (0=Disable, 1=Enable)
   6    BLK        Screen output control      (0=Disable, 1=Enable)
-  7    4K16K      VRAM size control          (0=4K, 1=16K)
+  7    4K16K      VRAM size control          (0=4K, 1=16K, ignored for F18A)
 </pre>
 
 The video modes are:  
@@ -167,49 +182,55 @@ MCM = 0  0  1  0
 T40 = 0  0  0  1 (40 col)  
 T80 = 1  0  0  1 (80 col)  
 </pre>
+M4 is only available for F18A device.  
 
-**Register 2: Name Table Base Address, 1K boundaries**  
+**Register 2: VR2 Name Table Base Address, 1K boundaries**  
 <pre>
   Bit     7    6    5    4    3    2    1    0
   Name    0    0    0    0   A00  A01  A02  A03
 </pre>
 768-bytes per table for 24 rows  
 960-bytes per table for 30 rows  
+Multiply this value by 400h to have the real address  
 
-**Register 3: Color Table Base Address, 64-byte boundaries**  
+**Register 3: VR3 Color Table Base Address, 64-byte boundaries**  
 <pre>
   Bit     7    6    5    4    3    2    1    0
   Name   A00  A01  A02  A03  A04  A05  A06  A07
 </pre>
 32-bytes long for original color mode (default)  
-For the F18A enhanced color modes this becomes Tile Attribute Table Base Address  
+For the F18A enhanced color modes, this becomes Tile Attribute Table Base Address  
 The Tile Attribute Table is 256 bytes long  
 768 to 4K when in position-attribute mode depending on the size of the horz / vert pages.  
+Multiply this value by 400h to have the real address  
 
-**Register 4: Pattern Generator Base Address, 2K boundaries** 
+**Register 4: VR4 Pattern Generator Base Address, 2K boundaries** 
 <pre>  
   Bit     7    6    5    4    3    2    1    0
   Name    0    0    0    0    0   A00  A01  A02
 </pre>
 2K for 256 tiles  
 4K for 2-bit color mode, 6K for 3-bit color mode  
+Multiply this value by 800h to have the real address  
 
-**Register 5: Sprite Attribute Table Base Address, 128-byte boundaries**  
+**Register 5: VR5 Sprite Attribute Table Base Address, 128-byte boundaries**  
 <pre>
   Bit     7    6    5    4    3    2    1    0
   Name    0   A00  A01  A02  A03  A04  A05  A06
 </pre>
 128-bytes (32 sprites, 4 bytes each)  
+Multiply this value by 80h to have the real address  
 
-**Register 6: Sprite Pattern Generator Base Address, 2K boundaries** 
+**Register 6: VR6 Sprite Pattern Generator Base Address, 2K boundaries** 
 <pre>
   Bit     7    6    5    4    3    2    1    0
   Name    0    0    0    0    0   A00  A01  A02
 </pre>
 2K for 256 patterns  
 4K for 2-bit color mode, 6K for 3-bit color mode  
+Multiply this value by 800h to have the real address  
 
-**Register 7: Text color / background color**  
+**Register 7: VR7 Text color / background color**  
 <pre>
   Bit  Name       Expl.
   0-3  BG0-3      Background colour 
@@ -229,9 +250,9 @@ The corresponding colours are:
   7 = Cyan                15= White
 </pre>
 
-### VDP Registers 0Ah-39h: Additional F18A Video Registers  
+### VDP Registers 0Ah-39h: Additional VR10-VR57 F18A Video Registers  
 
-**Register 0A: Name Table 2 Base Address, 1K boundaries** 
+**Register 0A: VR10 Name Table 2 Base Address, 1K boundaries** 
 <pre>
   Bit     7    6    5    4    3    2    1    0
   Name    0    0    0    0   A00  A01  A02  A03
@@ -240,7 +261,7 @@ The corresponding colours are:
 768-bytes per table for 24 rows  
 960-bytes per table for 30 rows  
 
-**Register 0B: Color Table 2 Base Address, 64-byte boundaries**
+**Register 0B: VR11 Color Table 2 Base Address, 64-byte boundaries**
 <pre>
   Bit     7    6    5    4    3    2    1    0
   Name   A00  A01  A02  A03  A04  A05  A06  A07
@@ -248,7 +269,16 @@ The corresponding colours are:
 
 Works the same as VR3 in Enhanced Color Modes / Position-Attribute Mode  
 
-**Register 2F**  
+**Register 18: VR24 Extra palette-select bits for original color modes**  
+<pre>
+  Bit  Name       Expl.
+  0-1  T1PS01-1   Tile 1 layer palette selector
+  2-3  T2PS0-1    Tile 2 layer palette selector
+  4-6  SPS0-1     Sprite palette selector
+  6-7  0          Not used
+</pre>
+
+**Register 2F: VR47**  
 <pre>
   Bit  Name       Expl.
   0-5  PR0-5      Palette register #
@@ -256,14 +286,14 @@ Works the same as VR3 in Enhanced Color Modes / Position-Attribute Mode
   7    DPM        Data-port mode, 1 to enable
 </pre>
 
-**Register 30: SIGNED two's-complement increment amount for VRAM address, defaults to 1**  
+**Register 30: VR48 SIGNED two's-complement increment amount for VRAM address, defaults to 1**  
 <pre>
   Bit  Name       Expl.
   0-6  INC0-6     Value
   7    SIGN-BIT   Signed bit  
 </pre>
 
-**Register 31** 
+**Register 31: VR49** 
 <pre>
   Bit  Name       Expl.
   0-1  ECMS0-1    ECM (S)prite
@@ -282,7 +312,7 @@ ECM = enhanced color mode for (T)ile and (S)prite
   3=3-bit color mode, tile attributes
 </pre>
 
-**Register 32**  
+**Register 32: VR50**  
 <pre>
   Bit  Name       Expl.
   0    TILE2_PRI  0 = TL2 always on top, 1 = TL2 vs sprite priority is considered
@@ -295,25 +325,50 @@ ECM = enhanced color mode for (T)ile and (S)prite
   7    VR_RESET   0 = ignored, 1 = reset all VDP registers to power-on defaults
 </pre>
 
-**Register 36**  
+**Register 36: VR54**  
 <pre>
   Bit  Name       Expl.
   0-7  GPU0-7     GPU address MSB
 </pre>
 
-**Register 37**  
+**Register 37: VR55**  
 <pre>
   Bit  Name       Expl.
   0-7  GPU8-15    GPU address LSB, writing resets and loads, then triggers the GPU
 </pre>
 
-**Register 39**
+**Register 38: VR56**  
+<pre>
+  Bit  Name       Expl.
+  0-6  0          Not used
+  7    GPUOP      GPU Operation performed when register is written: 0 = reset and load PC, 1 = trigger GPU to begin execution
+</pre>
+
+**Register 39: VR57**
 <pre>
   Bit  Name       Expl.
   0-7  VALUE      Unlock: Enable registers over 7, write 000111xx to VR57 twice
 </pre>
 
-Colecovision Modles  
+F18A Tile attribute byte in Enhanced Color Modes  
+===
+Color Table becomes Tile Attribute Table Base Address and goes from 32 to 256 or 2K (same as name table) bytes long.  <pre>
+  Bit  Name       Expl.
+  0-3  PS3-0      Palette selection (b3=PS0, b0=PS3)
+  4    TRANS      When 1, colors with 0, 00 or 000 will be transparent instead of a palette index
+  5    FLIPY      Tile flip over Y
+  6    FLIPX      Tile flip over X
+  7    PRI        Tile priority over sprite
+</pre>
+
+When T40/T80 Mode, ECM0, and Position-Based Attributes is Enabled									
+<pre>
+  Bit     7    6   5   4   3   2   1   0
+  Name   FG0	FG1	FG2	FG3	BG0	BG1	BG2	BG3	T40/80 fg / bg color
+</pre>
+
+
+Colecovision Models  
 ===
 **ColecoVision:**  
 <pre>
@@ -350,6 +405,91 @@ Video Display Processor: Texas Instruments TMS9928A
 		  Modem: 300 Baud (opt)
 	        Printer: 120 wpm Daisy Wheel, 16K buffer
 		  Other: Serial/Parallel Port (opt), Auto Dialer (opt)
+</pre>
+
+JUMP functions   
+===
+ColecoVision BIOS is also refered as OS 7prime, also refered simply as OS7.  
+Because it was the 7th revision of the BIOS when the console was released.  
+
+OS 7prime BIOS Jump table  
+Legend:
+P (at the end): function specifically done for Pascal programs.  
+<pre>
+1F61 > 0300 : PLAY_SONGS                      1F64 > 0488 : ACTIVATEP
+1F67 > 06C7 : PUTOBJP                         1F6A > 1D5A : REFLECT_VERTICAL
+1F6D > 1D60 : REFLECT_HORIZONTAL              1F70 > 1D66 : ROTATE_90
+1F73 > 1D6C : ENLARGE                         1F76 > 114A : CONTROLLER_SCAN
+1F79 > 118B : DECODER                         1F7C > 1979 : GAME_OPT
+1F7F > 1927 : LOAD_ASCII                      1F82 > 18D4 : FILL_VRAM
+1F85 > 18E9 : MODE_1                          1F88 > 116A : UPDATE_SPINNER
+1F8B > 1B0E : INIT_TABLEP                     1F8E > 1B8C : GET_VRAMP
+1F91 > 1C10 : PUT_VRAMP                       1F94 > 1C5A : INIT_SPR_ORDERP
+1F97 > 1C76 : WR_SPR_NM_TBLP                  1F9A > 0F9A : INIT_TIMERP
+1F9D > 0FB8 : FREE_SIGNALP                    1FA0 > 1044 : REQUEST_SIGNALP
+1FA3 > 10BF : TEST_SIGNALP                    1FA6 > 1CBC : WRITE_REGISTERP
+1FA9 > 1CED : WRITE_VRAMP                     1FAC > 1D2A : READ_VRAMP
+1FAF > 0655 : INIT_WRITERP                    1FB2 > 0203 : SOUND_INITP
+1FB5 > 0251 : PLAY_ITP                        1FB8 > 1B08 : INIT_TABLE
+1FBB > 1BA3 : GET_VRAM                        1FBE > 1C27 : PUT_VRAM
+1FC1 > 1C66 : INIT_SPR_ORDER                  1FC4 > 1C82 : WR_SPR_NM_TBL
+1FC7 > 0FAA : INIT_TIMER                      1FCA > 0FC4 : FREE_SIGNAL
+1FCD > 1053 : REQUEST_SIGNAL                  1FD0 > 10CB : TEST_SIGNAL
+1FD3 > 0F37 : TIME_MGR                        1FD6 > 023B : TURN_OFF_SOUND
+1FD9 > 1CCA : WRITE_REGISTER                  1FDC > 1D57 : READ_REGISTER
+1FDF > 1D01 : WRITE_VRAM                      1FE2 > 1D3E : READ_VRAM
+1FE5 > 0664 : INIT_WRITER                     1FE8 > 0679 : WRITER
+1FEB > 11C1 : POLLER                          1FEE > 0213 : SOUND_INIT
+1FF1 > 025E : PLAY_IT                         1FF4 > 027F : SOUND_MAN
+1FF7 > 04A3 : ACTIVATE                        1FFA > 06D8 : PUTOBJ
+1FFD > 003B : RAND_GEN 
+</pre>
+
+RAM MAP  
+===
+Complete OS 7prime RAM Map
+<pre>
+Address   Name                 Description                 
+7020-7021 PTR_LST_OF_SND_ADDRS Pointer to list (in RAM) of sound addrs
+7022-7023 PTR_TO_S_ON_0        Pointer to song for noise
+7024-7025 PTR_TO_S_ON_1        Pointer to song for channel#1
+7026-7027 PTR_TO_S_ON_2        Pointer to song for channel#2
+7028-7029 PTR_TO_S_ON_3        Pointer to song for channel#3
+702A      SAVE_CTRL            CTRL data (byte)
+73B9      STACK                Beginning of the stack
+73BA-73BF PARAM_AREA           Common passing parameters area (PASCAL)
+73C0-73C1 TIMER_LENGTH         Length of timer
+73C2 TEST_SIG_NUM              Signal Code
+73C3-73C4 VDP_MODE_WORD        Copy of data in the 1st 2 VDP registers
+73C5      VDP_STATUS_BYTE      Contents of default NMI handler
+73C6      DEFER_WRITES         Defered sprites flag
+73C7      MUX_SPRITES          Multiplexing sprites flag
+73C8-73C9 RAND_NUM             Pseudo random number value
+73CA      QUEUE_SIZE           Size of the defered write queue
+73CB      QUEUE_HEAD           Indice of the head of the write queue
+73CC      QUEUE_TAIL           Indice of the tail of the write queue
+73CD-73CE HEAD_ADDRESS         Address of the queue head
+73CF-73D0 TAIL_ADDRESS         Address of the queue tail
+73D1-73D2 BUFFER               Buffer pointer to defered objects
+73D3-73D4 TIMER_TABLE_BASE     Timer base address
+73D5-73D6 NEXT_TIMER_DATA_BYTE Next available timer address
+73D7-73EA DBNCE_BUFF           Debounce buffer. 5 pairs (old and state)
+                                of fire, joy, spin, arm and kbd for each player.
+73EB      SPIN_SW0_CT          Spinner counter port#1
+73EC      SPIN_SW1_CT          Spinner counter port#2
+73ED                           (reserved)
+73EE      S0_C0                Segment 0 data, Controller port #1
+73EF      S0_C1                Segment 0 data, Controller port #2
+73F0      S1_C0                Segment 1 data, Controller port #1
+73F1      S1_C1                Segment 1 data, Controller port #2
+73F2-73FB VRAM_ADDR_TABLE      Block of VRAM table pointers
+73F2-73F3 SPRITENAMETBL        Sprite name table offset
+73F4-73F5 SPRITEGENTBL         Sprite generator table offset
+73F6-73F7 PATTERNNAMETBL       Pattern name table offset
+73F8-73F9 PATTERNGENTBL        Pattern generator table offset
+73FA-73FB COLORTABLE           Color table offset
+73FC-73FD SAVE_TEMP            (no more used - in VRAM routines)
+73FE-73FF SAVED_COUNT          Copy of COUNT for PUT_VRAM and GET_VRAM
 </pre>
 
 ROM Header  
@@ -440,6 +580,22 @@ Chars 90-FF are all blank
 
 Cartridge Memory Mappers  
 ===
+**Magecart from Bryan Edewaard** (created in August 2005)  
+Megacart EPROMs are broken up into 16k pages, and are banked by accessing the last 64 addresses of the cartridge space (0xFFC0 - 0xFFFF).  
+Accessing 0xFFFF maps the top 16k of the EPROM (or page 0), 0xFFFE maps the second-to-last 16k (or page 1), 0xFFFD maps the third-to-last 16k (or page 2), etc.  
+Megacarts are limited to a maximum size of 1MB.
+
+The first 16K of the cartridge (CV 8000h-BFFFh) is fixed and will always contain the highest/last 16K segment of the EPROM.  
+Therefore, this data will appear twice (CV 8000h-BFFFh and C000h-FFFFh) if the last bank is selected.
+
+It is recommended that the following addresses be read to select banks:  
+<pre>
+128K -  8 banks - FFF8h-FFFFh.
+256K - 16 banks - FFF0h-FFFFh.
+512K - 32 banks - FFE0h-FFFFh.
+ 1MB - 64 banks - FFC0h-FFFFh.
+</pre>
+Remember that strobing FFFFh places the same data in both halves of the cartridge memory
 
 
 
