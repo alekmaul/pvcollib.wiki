@@ -107,7 +107,7 @@ In F18A unlocked mode, for all modes and ECM modes settings:
   4    SIZE       Size: 0 = global VR1 setting, 1 = 16x16
   5    FLIPY      Sprite flip Y axis 
   6    FLIPX      Sprite flip X axis
-  7    F          V-Blank IRQ Flag (1=interrupt) (See also IE0 flag)
+  7    EC         Early Clock
 </pre>
 
 VRAM Data Read/Write  
@@ -202,7 +202,7 @@ Multiply this value by 400h to have the real address
 For the F18A enhanced color modes, this becomes Tile Attribute Table Base Address  
 The Tile Attribute Table is 256 bytes long  
 768 to 4K when in position-attribute mode depending on the size of the horz / vert pages.  
-Multiply this value by 400h to have the real address  
+Multiply this value by 40h to have the real address  
 
 **Register 4: VR4 Pattern Generator Base Address, 2K boundaries** 
 <pre>  
@@ -272,11 +272,30 @@ Works the same as VR3 in Enhanced Color Modes / Position-Attribute Mode
 **Register 18: VR24 Extra palette-select bits for original color modes**  
 <pre>
   Bit  Name       Expl.
-  0-1  T1PS01-1   Tile 1 layer palette selector
+  0-1  T1PS0-1    Tile 1 layer palette selector
   2-3  T2PS0-1    Tile 2 layer palette selector
   4-6  SPS0-1     Sprite palette selector
   6-7  0          Not used
 </pre>
+
+**Register 1D: VR29 Page size for scrolling**  
+<pre>
+  Bit  Name       Expl.
+  0    VPSIZE1    VPSIZE = vertical page size layer 1, 0 = 1 page, 1 = 2 pages
+  1    HPSIZE1	  HPSIZE = horizontal page size  layer 1, 0 = 1 page, 1 = 2 pages
+  2-3  TPGS0-1    TPGS = tile pattern generator offset size, 11=256, 10=512, 01=1K, 00=2K
+  4    VPSIZE2	  VPSIZE = vertical page size layer 2, 0 = 1 page, 1 = 2 pages
+  5    HPSIZE2	  HPSIZE = horizontal page size  layer 2, 0 = 1 page, 1 = 2 pages
+  6-7  SPGS0-1    SPGS = sprite pattern generator offset size, 11=256, 10=512, 01=1K, 00=2K
+</pre>
+
+**Register 1E: VR30 Max sprite per scan line**  
+<pre>
+  Bit  Name       Expl.
+  0-4  SPRTMAX0-4 Max sprites per scan line
+  5-7  0          Not used
+</pre>
+Max sprites per scan line are set to 0 to reset sprite max to jumper setting  
 
 **Register 2F: VR47**  
 <pre>
