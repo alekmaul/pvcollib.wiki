@@ -1,5 +1,5 @@
 Get the last version V1.5.0 (20, September, 2020) :  
-[PVcollib 1.5.0](https://github.com/alekmaul/pvcollib/releases/download/v1.5.0/pvcollib-1.5.0.tar.bz2)  
+[PVcollib 1.5.0](https://github.com/alekmaul/pvcollib/releases/download/1.5.0/pvcollib-1.5.0.tar.bz2)  
 
 ## Changelog
 ### PVcollib 
