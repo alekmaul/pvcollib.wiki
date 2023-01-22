@@ -11,6 +11,6 @@ Download the complete archive in [Download Section](https://github.com/alekmaul/
 
 After you downloaded the PVColLib archive, check the Wiki Section to get installation instructions and basics tutorials.
 
-Welcome to PVcollib world and enjoy doing some homebrews for your Coleco :-P !
+Welcome to PVColLib world and enjoy doing some homebrews for your Coleco :-P !
 
 
