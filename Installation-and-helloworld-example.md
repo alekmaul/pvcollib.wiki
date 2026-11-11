@@ -1,82 +1,132 @@
-Here, You will find  detailed instruction for installing PVcollib  
-To use PVcollib, you will need:  
-  * Last version from [Download section](https://github.com/alekmaul/pvcollib/wiki/Download)
-  * An editor like Programmer's Notepad or Eclipse (if your PC is strong enough ;-))  
+Here, you will find detailed instructions for installing PVcollib on **Windows, Linux and macOS**.
 
-Additional sections below will cover others OS installation like Linux and Mac OS X.  
+To use PVcollib, you will need:
+  * The latest version for your system from the [Download section](https://github.com/alekmaul/pvcollib/wiki/Download)
+  * `make`, to compile your programs (see below for your system)
+  * An editor like Programmer's Notepad, Visual Studio Code, ...
+  * An emulator to test your homebrews
 
-Good luck!  
+Good luck!
 
 ## Installing PVcollib
 
-### Step 1: Installing the toolchain
+### Step 1: Unzip PVcollib
 
-The first thing you need to do to get you started is downloading the latest versions of PVcollib and the tools that come with it. This is the core to all/most homebrew programs on the Colecovision, as it provides the C compiler and linker and various tools.  
+The archive contains PVcollib, the SDCC 3.9.0 compiler and the tools for your system: there is nothing else to install for the compiler.
 
-Put it wherever you like – it doesn’t affect the compilation (you will only need to define it in your PATH), as long as you don’t extract it in a directory that contains spaces (eg, ‘**C:/colecodev/**’ would be fine).  
+Unzip it wherever you like, **in a directory without spaces** (eg, `C:\colecodev` on Windows or `~/colecodev` on Linux/macOS). You will get a **pvcollib** folder like this:
 
-#### Msys
+```
+  colecodev
+  .....\pvcollib
+  ..........\coleco-examples      examples (helloworld, graphics, audio, games, ...)
+  ..........\devkitcol
+  ...............\bin             SDCC 3.9.0 compiler (sdcc, sdasz80, ...)
+  ...............\include         SDCC headers
+  ...............\lib             SDCC z80 library
+  ...............\tools           gfx2col, cvmkcart, bin2txt
+  ...............col_rules        compilation rules used by the Makefiles
+  ..........\pvcollib
+  ...............\include         PVcollib headers
+  ...............\lib             PVcollib library (collib.lib, crtcol.rel)
+  ...............\html            PVcollib documentation (open index.html)
+```
 
-You can use msys to have a Unix like environment, but it is not mandatory.  
+### Step 2: Install `make`
 
-Download **msys** to use Unix like environment and extract it in your coleco directory. (eg, **C:\colecodev\** would be fine). You will have a subdirectory name **msys** with all msys distribution in it.  
+#### Windows
 
-[msys 1.0.17](https://www.portabledev.com/download/11/)
+Install [MSYS2](https://www.msys2.org/) (keep the default folder `C:\msys64`), then open the **MSYS2 UCRT64** terminal and type:
+```
+pacman -S make
+```
+To use `make` from other programs (Programmer's Notepad, a Windows command prompt, ...), add **C:\msys64\usr\bin** to your Windows **Path**: search for "environment variables" in the Windows start menu, click on "Environment Variables", select the **Path** entry of your user, click on **Edit**, then **New**, and type `C:\msys64\usr\bin`.
 
-Msys needs to be added to Windows Path because lots of msys binary files are needed when we are going to compile.  
+#### Linux
 
-To add the **msys\bin** directory to your PATH environment variable (eg,  you will add  **c:\colecodev\msys\bin** in our example).  
-I'm French with a Windows 7 computer, so the name will not reflect your exact configuration. The goal is to have the Windows Path text box to add the msys/bin directory. Do a Right Click on "Ordinateur" icon, choose "Paramètres système avancés" and then, click on "Variables d'environnement" button.  
+Install `make` with your package manager, for example on Ubuntu/Debian:
+```
+sudo apt install make
+```
 
-![Path](https://www.portabledev.com/wp-content/uploads/2018/02/pn_tools_04.jpg)
+#### macOS
 
-Choose the Path entry to add **c:\colecodev\msys\bin** at the end of the line.  
+Install the Xcode command line tools (they contain `make`):
+```
+xcode-select --install
+```
+SDCC 3.9.0 only exists for Intel Macs. On a Mac with an Apple chip (M1, M2, ...), install Rosetta once:
+```
+softwareupdate --install-rosetta --agree-to-license
+```
 
-![Path2](https://www.portabledev.com/wp-content/uploads/2019/11/pn_tools06.png)
+### Step 3: Define the PVCOLLIB_HOME variable
 
-#### Emulators  
+The Makefiles use the **PVCOLLIB_HOME** environment variable to find PVcollib. It must contain the path of the **pvcollib** folder, **in Unix style, also on Windows** (`/c/colecodev/pvcollib`, not `c:\colecodev\pvcollib`).
 
-Download emulators to test your homebrews and put them in the emulators directory (see unzipped devkitcol, you will have the directory **C:/colecodev/emulators**).  
+#### Windows
+
+In a Windows command prompt:
+```
+setx PVCOLLIB_HOME "/c/colecodev/pvcollib"
+```
+Then close and reopen your terminals and editors so that they see the new variable.
+
+#### Linux
+
+Add this line at the end of your `~/.bashrc` file, then open a new terminal:
+```
+export PVCOLLIB_HOME=$HOME/colecodev/pvcollib
+```
+
+#### macOS
+
+Add this line at the end of your `~/.zshrc` file, then open a new terminal:
+```
+export PVCOLLIB_HOME=$HOME/colecodev/pvcollib
+```
+
+### Step 4: Compile the hello world example
+
+We will use the hello world example to test that PVcollib is correctly installed. Go to the helloworld example folder and type `make` (on Windows, use the **MSYS2 UCRT64** terminal):
+
+```
+cd $PVCOLLIB_HOME/coleco-examples/helloworld
+make
+```
+
+You should get a **helloworld.rom** file, with something like this at the end:
+```
+Linking ... helloworld.rom
+...
+Build finished successfully !
+```
+
+If an error occurs, check that `PVCOLLIB_HOME` is correct (`echo $PVCOLLIB_HOME`) and that it doesn't contain spaces or `\`. You can post your problem in our [Portabledev Forum](http://www.portabledev.com/smf/index.php) or here in the [Issues Part](https://github.com/alekmaul/pvcollib/issues), we will help you as soon as possible.
+
+### Step 5: Test with an emulator
+
+Run **helloworld.rom** with a Colecovision emulator, for example:
 
 [bluemsx](http://www.bluemsx.com/)
 
 [bluemsx Fullpack from Emu-France](http://www.emu-france.com/?wpfb_dl=2557)
 
-[EmulTwo](https://github.com/alekmaul/pvcollib/tree/master/emulators/emultwo)
-
 [ColEM](http://fms.komkon.org/ColEm/)
 
-At the end, you must have something like that :  
+That's all, you've compiled your first program that does nothing except display the fantastic "Hello World!" message but it's a first step !
+
+## Building PVcollib from sources (optional)
+
+Only needed if you want to modify PVcollib itself. You need `git`, `make`, `gcc`, `curl`, `tar` and `doxygen` (on Windows, from the **MSYS2 UCRT64** terminal: `pacman -S git base-devel mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-doxygen zip`).
+
 ```
-  c:\colecodev
-  .........\coleco-examples
-  .........\devkitcol
-  .................\bin
-  .................\include
-  .................\lib
-  .................\tools
-  .................col_rules
-  .........\emulators
-  .........\include
-  .........\lib
-  .........\bin
+git clone https://github.com/alekmaul/pvcollib.git
+cd pvcollib
+export PVCOLLIB_HOME=$(pwd)
+make
 ```
 
-### Step 2: Installing for windows
+The first `make` downloads **SDCC 3.9.0** automatically into `devkitcol/bin` (from the [sdcc-3.9.0 release](https://github.com/alekmaul/pvcollib/releases/tag/sdcc-3.9.0)), then builds the tools, the library and all the examples. `make release` also creates the archive for your system in the `release` folder.
 
-If you're using a Windows environment, you will need to compile again the library.  
-Go to your SDK folder and type   
-<pre>
-C:\colecodev>build_pvcollib.bat
-</pre>
-When the library is compiled you should obtain the following files
-<pre>
-C:\colecodev>dir lib
-Répertoire de C:\colecodev\lib
-collib.lib
-crtcol.rel
-</pre>
-
-##### Let's start compiling with Programmer's Notepad
-
-We will use the hello world example to test how our PVcollib library is installed. The helloworld directory is shipped with PVcollib examples.  
+Welcome to PVcollib world and enjoy doing some homebrews for your Colecovision :-P !
