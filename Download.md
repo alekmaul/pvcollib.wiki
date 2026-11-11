@@ -4,15 +4,15 @@ Choose the archive for your system:
 
 | System | Archive |
 |---|---|
-| Windows (64 bits) | `pvcollib_64b_windows.zip` |
-| Linux (64 bits) | `pvcollib_64b_linux.zip` |
-| macOS | `pvcollib_64b_darwin.zip` |
+| Windows (64 bits) | `pvcollib_160_64b_windows.zip` |
+| Linux (64 bits) | `pvcollib_160_64b_linux.zip` |
+| macOS | `pvcollib_160_64b_darwin.zip` |
 
 Then follow the [Installation & basic example](https://github.com/alekmaul/pvcollib/wiki/Installation-and-helloworld-example) page.
 
 ## Changelog
 
-### PVcollib x.y.z (to fill in with the new version number and date)
+### PVcollib 1.6.0 
 - PVcollib is now available for **Windows, Linux and macOS**
 - Compiler updated to **SDCC 3.9.0**, installed automatically in `devkitcol/bin` when building PVcollib from sources
 - Tools (gfx2col, cvmkcart, bin2txt) now build on Linux and macOS
